@@ -1,3 +1,6 @@
+/**
+ *
+ */
 package iscteiul.ista.battleship;
 
 /**
@@ -15,9 +18,22 @@ package iscteiul.ista.battleship;
 import java.util.List;
 
 /**
+ * Defines the contract for a ship in the Discoveries Battleship Game.
+ *
+ * <p>A ship has a category, size, position, and bearing. It also
+ * provides operations to determine its location on the board,
+ * proximity to other ships, and whether it is still floating.</p>
+ */
+/**
  * Interface que representa um navio no jogo de Batalha Naval.
  */
 public interface IShip {
+
+    /**
+     * Returns the category of the ship.
+     *
+     * @return the category of the ship
+     */
 
     /**
      * Obtém a categoria do navio.
@@ -26,6 +42,11 @@ public interface IShip {
      */
     String getCategory();
 
+    /**
+     * Returns the size of the ship.
+     *
+     * @return the number of positions occupied by the ship
+     */
     /**
      * Obtém o tamanho do navio, correspondente ao número de posições
      * que este ocupa no tabuleiro.
@@ -39,8 +60,18 @@ public interface IShip {
      *
      * @return lista de posições ocupadas pelo navio
      */
+    /**
+     * Returns all positions occupied by the ship.
+     *
+     * @return the list of positions occupied by the ship
+     */
     List<IPosition> getPositions();
 
+    /**
+     * Returns the main position of the ship.
+     *
+     * @return the position of the ship
+     */
     /**
      * Obtém uma posição ocupada pelo navio.
      *
@@ -53,8 +84,18 @@ public interface IShip {
      *
      * @return orientação do navio
      */
+    /**
+     * Returns the bearing of the ship.
+     *
+     * @return the ship's bearing
+     */
     Compass getBearing();
 
+    /**
+     * Checks whether the ship is still floating.
+     *
+     * @return {@code true} if the ship is still floating, otherwise {@code false}
+     */
     /**
      * Verifica se o navio ainda está a flutuar, ou seja, se ainda
      * possui pelo menos uma posição que não foi atingida.
@@ -69,12 +110,22 @@ public interface IShip {
      *
      * @return índice da posição mais acima ocupada pelo navio
      */
+    /**
+     * Returns the topmost row occupied by the ship.
+     *
+     * @return the topmost row occupied by the ship
+     */
     int getTopMostPos();
 
     /**
      * Obtém a posição da extremidade inferior do navio.
      *
      * @return índice da posição mais abaixo ocupada pelo navio
+     */
+    /**
+     * Returns the bottommost row occupied by the ship.
+     *
+     * @return the bottommost row occupied by the ship
      */
     int getBottomMostPos();
 
@@ -83,12 +134,22 @@ public interface IShip {
      *
      * @return índice da posição mais à esquerda ocupada pelo navio
      */
+    /**
+     * Returns the leftmost column occupied by the ship.
+     *
+     * @return the leftmost column occupied by the ship
+     */
     int getLeftMostPos();
 
     /**
      * Obtém a posição da extremidade direita do navio.
      *
      * @return índice da posição mais à direita ocupada pelo navio
+     */
+    /**
+     * Returns the rightmost column occupied by the ship.
+     *
+     * @return the rightmost column occupied by the ship
      */
     int getRightMostPos();
 
@@ -99,6 +160,12 @@ public interface IShip {
      * @return {@code true} se o navio ocupar a posição;
      *         {@code false} caso contrário
      */
+    /**
+     * Checks whether the ship occupies the specified position.
+     *
+     * @param pos the position to check
+     * @return {@code true} if the ship occupies the position, otherwise {@code false}
+     */
     boolean occupies(IPosition pos);
 
     /**
@@ -107,6 +174,12 @@ public interface IShip {
      * @param other outro navio a verificar
      * @return {@code true} se os navios estiverem demasiado próximos;
      *         {@code false} caso contrário
+     */
+    /**
+     * Checks whether this ship is too close to another ship.
+     *
+     * @param other the other ship to check
+     * @return {@code true} if the ships are too close, otherwise {@code false}
      */
     boolean tooCloseTo(IShip other);
 
@@ -118,12 +191,23 @@ public interface IShip {
      * @return {@code true} se o navio estiver demasiado próximo da posição;
      *         {@code false} caso contrário
      */
+    /**
+     * Checks whether the ship is too close to the specified position.
+     *
+     * @param pos the position to check
+     * @return {@code true} if the ship is too close, otherwise {@code false}
+     */
     boolean tooCloseTo(IPosition pos);
 
     /**
      * Efetua um disparo numa posição ocupada pelo navio.
      *
      * @param pos posição onde o disparo será efetuado
+     */
+    /**
+     * Shoots at the specified position of the ship.
+     *
+     * @param pos the position being shot
      */
     void shoot(IPosition pos);
 }
