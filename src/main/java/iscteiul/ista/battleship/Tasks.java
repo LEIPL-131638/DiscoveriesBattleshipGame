@@ -11,7 +11,7 @@
     public class Tasks {
 
         /** Logger utilizado para apresentar informação durante a execução. */
-        private static final Logger LOGGER = LogManager.getLogger();
+        private static final Logger LOGGER = LogManager.getLogger(Tasks.class);
 
         /** Número de disparos efetuados numa ronda. */
         private static final int NUMBER_SHOTS = 3;
