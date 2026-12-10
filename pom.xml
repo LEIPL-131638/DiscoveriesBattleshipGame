@@ -18,7 +18,7 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>17</maven.compiler.release>
-    <project.reporting.outputDirectory>${project.basedir}/docs</project.reporting.outputDirectory>
+    <project.reporting.outputDirectory>${project.basedir}/docs/site</project.reporting.outputDirectory>
   </properties>
 
   <dependencyManagement>
@@ -97,6 +97,7 @@
     <plugins>
       <plugin>
         <artifactId>maven-project-info-reports-plugin</artifactId>
+        <version>3.9.0</version>
       </plugin>
     </plugins>
   </reporting>
