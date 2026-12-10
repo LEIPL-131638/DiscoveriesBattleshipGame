@@ -67,11 +67,7 @@ jobs:
           cp docs/index.html /tmp/custom-index.html
           rm -rf docs/javadoc docs/apidocs
           mvn javadoc:javadoc
-          if [ -d "target/reports/apidocs" ]; then
-            cp -r target/reports/apidocs docs/javadoc
-          elif [ -d "target/site/apidocs" ]; then
-            cp -r target/site/apidocs docs/javadoc
-          fi
+          cp -r target/reports/apidocs docs/javadoc 2>/dev/null || cp -r target/site/apidocs docs/javadoc 2>/dev/null || true
           mvn site
           cp /tmp/custom-index.html docs/index.html
           ls -la docs
