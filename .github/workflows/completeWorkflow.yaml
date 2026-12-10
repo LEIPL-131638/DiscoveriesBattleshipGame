@@ -63,12 +63,18 @@ jobs:
             ${{ secrets.DOCKERHUB_USERNAME }}/battleship-game:${{ github.sha }}
 
       - name: Update Maven Site and Javadoc
-        run: |
+        run: >
           cp docs/index.html /tmp/custom-index.html
           rm -rf docs/javadoc docs/apidocs
-          mvn javadoc:javadoc -DreportOutputDirectory=docs -DdestDir=javadoc
+          mvn javadoc:javadoc
+          if [ -d "target/reports/apidocs" ]; then
+          cp -r target/reports/apidocs docs/javadoc
+          elif [ -d "target/site/apidocs" ]; then
+          cp -r target/site/apidocs docs/javadoc
+          fi
           mvn site
           cp /tmp/custom-index.html docs/index.html
+          ls -la docs
 
       - name: Commit and push documentation
         run: |
