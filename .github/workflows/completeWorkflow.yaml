@@ -65,11 +65,24 @@ jobs:
       - name: Update Maven Site and Javadoc
         run: |
           cp docs/index.html /tmp/custom-index.html
-          rm -rf docs/javadoc docs/apidocs docs/site
+          rm -rf /tmp/site-out
+          mkdir -p /tmp/site-out
+
           mvn javadoc:javadoc
+          rm -rf docs/javadoc docs/apidocs
           cp -r target/reports/apidocs docs/javadoc 2>/dev/null || cp -r target/site/apidocs docs/javadoc 2>/dev/null || true
-          mkdir -p docs/site
-          mvn site -DoutputDirectory=docs/site
+
+          mvn site -DoutputDirectory=/tmp/site-out
+          rm -rf /tmp/site-out/apidocs /tmp/site-out/javadoc
+
+          if [ -n "$(ls -A /tmp/site-out 2>/dev/null)" ]; then
+            rm -rf docs/site
+            mkdir -p docs/site
+            cp -r /tmp/site-out/* docs/site/
+          else
+            echo "Aviso: /tmp/site-out ficou vazio; a manter docs/site atual."
+          fi
+
           cp /tmp/custom-index.html docs/index.html
           ls -la docs/site
 
