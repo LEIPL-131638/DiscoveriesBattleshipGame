@@ -37,12 +37,12 @@ jobs:
       - name: SonarQube Cloud Scan & Quality Gate
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: >
-          mvn sonar:sonar
-          -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}
-          -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
-          -Dsonar.host.url=https://sonarcloud.io
-          -Dsonar.qualitygate.wait=true
+        run: |
+          mvn sonar:sonar \
+            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }} \
+            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }} \
+            -Dsonar.host.url=https://sonarcloud.io \
+            -Dsonar.qualitygate.wait=true
 
       - name: Package application
         run: mvn package -DskipTests
@@ -63,14 +63,14 @@ jobs:
             ${{ secrets.DOCKERHUB_USERNAME }}/battleship-game:${{ github.sha }}
 
       - name: Update Maven Site and Javadoc
-        run: >
+        run: |
           cp docs/index.html /tmp/custom-index.html
           rm -rf docs/javadoc docs/apidocs
           mvn javadoc:javadoc
           if [ -d "target/reports/apidocs" ]; then
-          cp -r target/reports/apidocs docs/javadoc
+            cp -r target/reports/apidocs docs/javadoc
           elif [ -d "target/site/apidocs" ]; then
-          cp -r target/site/apidocs docs/javadoc
+            cp -r target/site/apidocs docs/javadoc
           fi
           mvn site
           cp /tmp/custom-index.html docs/index.html
