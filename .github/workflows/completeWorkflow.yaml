@@ -65,8 +65,9 @@ jobs:
       - name: Update Maven Site and Javadoc
         run: |
           cp docs/index.html /tmp/custom-index.html
+          rm -rf docs/javadoc docs/apidocs
+          mvn javadoc:javadoc -DreportOutputDirectory=docs -DdestDir=javadoc
           mvn site
-          mvn javadoc:javadoc -DreportOutputDirectory=docs -DdestDir=apidocs
           cp /tmp/custom-index.html docs/index.html
 
       - name: Commit and push documentation
