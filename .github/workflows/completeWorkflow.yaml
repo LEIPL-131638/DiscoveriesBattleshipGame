@@ -65,32 +65,19 @@ jobs:
       - name: Update Maven Site and Javadoc
         run: |
           cp docs/index.html /tmp/custom-index.html
-          rm -rf /tmp/site-out
-          mkdir -p /tmp/site-out
 
           mvn javadoc:javadoc
           rm -rf docs/javadoc docs/apidocs
-          cp -r target/reports/apidocs docs/javadoc 2>/dev/null || cp -r target/site/apidocs docs/javadoc 2>/dev/null || true
+          cp -r target/reports/apidocs docs/javadoc
 
-          mvn site -DoutputDirectory=/tmp/site-out -Dproject.reporting.outputDirectory=/tmp/site-out
-          rm -rf /tmp/site-out/apidocs /tmp/site-out/javadoc
-
-          echo "=== HTML em /tmp/site-out ==="
-          find /tmp/site-out -maxdepth 2 -name "*.html" 2>/dev/null || true
-
-          echo "=== HTML em target ==="
-          find target -maxdepth 3 -name "*.html" 2>/dev/null | head -n 40 || true
-
-          if [ -n "$(ls -A /tmp/site-out 2>/dev/null)" ]; then
-            rm -rf docs/site
-            mkdir -p docs/site
-            cp -r /tmp/site-out/* docs/site/
-          fi
+          mvn site
+          rm -rf docs/site
+          mkdir -p docs/site
+          cp -r target/site/* docs/site/
+          rm -rf docs/site/apidocs docs/site/javadoc
 
           cp /tmp/custom-index.html docs/index.html
-
-          echo "=== Conteúdo de docs/site ==="
-          ls -la docs/site 2>/dev/null || true
+          ls -la docs/site
           
       - name: Commit and push documentation
         run: |
