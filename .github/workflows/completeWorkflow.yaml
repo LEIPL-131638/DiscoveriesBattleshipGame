@@ -75,17 +75,22 @@ jobs:
           mvn site -DoutputDirectory=/tmp/site-out -Dproject.reporting.outputDirectory=/tmp/site-out
           rm -rf /tmp/site-out/apidocs /tmp/site-out/javadoc
 
+          echo "=== HTML em /tmp/site-out ==="
+          find /tmp/site-out -maxdepth 2 -name "*.html" 2>/dev/null || true
+
+          echo "=== HTML em target ==="
+          find target -maxdepth 3 -name "*.html" 2>/dev/null | head -n 40 || true
+
           if [ -n "$(ls -A /tmp/site-out 2>/dev/null)" ]; then
             rm -rf docs/site
             mkdir -p docs/site
             cp -r /tmp/site-out/* docs/site/
-          else
-            echo "Aviso: /tmp/site-out ficou vazio; a verificar target/reports e target/site..."
-            ls -la target/reports target/site docs/site 2>/dev/null || true
           fi
 
           cp /tmp/custom-index.html docs/index.html
-          ls -la docs/site
+
+          echo "=== Conteúdo de docs/site ==="
+          ls -la docs/site 2>/dev/null || true
           
       - name: Commit and push documentation
         run: |
