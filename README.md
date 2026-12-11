@@ -88,3 +88,6 @@ Para mais informação sobre os navios utilizados durante a época dos Descobrim
 ##Teste de Martim G1
 ###Link GITHUB PAGES
 https://leipl-131638.github.io/DiscoveriesBattleshipGame/
+
+###Linksnapdeploy
+https://battleship-game-145c5.containers.snapdeploy.app
