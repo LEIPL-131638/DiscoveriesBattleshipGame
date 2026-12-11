@@ -10,14 +10,17 @@ import iscteiul.ista.battleship.Tasks;
  */
 public class App
 {
-    public static void main( String[] args )
-    {
-
+    public static void main(String[] args) {
         System.out.printf("\n***  Battleship Game ***\n");
 
-        // Tasks.taskA();
-        Tasks.taskB();
-        //	Tasks.taskC();
-        //	Tasks.taskD();
+        try {
+            if (System.in.available() > 0 || System.console() != null) {
+                Tasks.taskB();
+            } else {
+                System.out.println("Running in non-interactive mode (no stdin available).");
+            }
+        } catch (Exception e) {
+            System.out.println("Running in non-interactive mode.");
+        }
     }
 }
