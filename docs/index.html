@@ -86,6 +86,15 @@
             color: var(--muted);
         }
 
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9em;
+            background-color: var(--surface-alt);
+            border: 1px solid var(--border);
+            padding: 0.12rem 0.4rem;
+            border-radius: 6px;
+        }
+
         a {
             color: var(--accent);
             text-decoration: none;
@@ -222,10 +231,21 @@
         <h1>Battleship — Batalha Naval dos Descobrimentos</h1>
         <p class="muted">Basic academic version of Battleship game to build upon.</p>
         <div class="actions">
-            <a class="btn btn-primary" href="javadoc/index.html">Documentação Javadoc</a>
+            <a class="btn btn-primary" href="https://battleship-game-145c5.containers.snapdeploy.app" target="_blank" rel="noopener noreferrer">SnapDeploy</a>
+            <a class="btn btn-secondary" href="javadoc/index.html">Documentação Javadoc</a>
             <a class="btn btn-secondary" href="site/summary.html">Informações do Projeto</a>
         </div>
     </header>
+
+    <section class="card">
+        <h2>Distribuição e Operação na Nuvem</h2>
+        <ul>
+            <li><strong>SnapDeploy:</strong> <a href="https://battleship-game-145c5.containers.snapdeploy.app" target="_blank" rel="noopener noreferrer">https://battleship-game-145c5.containers.snapdeploy.app</a></li>
+            <li><strong>Imagem Docker (Docker Hub):</strong> <code>mbaia06/battleship-game:latest</code></li>
+            <li><strong>Execução interativa local:</strong> <code>docker run --rm -it mbaia06/battleship-game:latest</code></li>
+        </ul>
+        <p class="muted">Nota: a aplicação é uma linha de comandos (CLI) Java; em ambientes cloud sem <code>stdin</code> interativo ou sem servidor HTTP na porta configurada, termina em modo não-interativo sem lançar <code>NoSuchElementException</code>.</p>
+    </section>
 
     <section class="card">
         <h2>Grupo e Membros</h2>
