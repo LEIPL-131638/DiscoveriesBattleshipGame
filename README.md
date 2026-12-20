@@ -87,6 +87,7 @@ Para mais informação sobre os navios utilizados durante a época dos Descobrim
 
 ##Teste de Martim G1
 
+Devido a falta de informação no guião do laboratório 6 os outros membros do grupo tiveram uma interpretação diferente e fizeram no repositório Battleship2
 
 
 ###Link GITHUB PAGES
